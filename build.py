@@ -255,7 +255,7 @@ def page(site, nav, current, title, body, page_class=""):
 </dialog>
 <footer class="site-footer">
   <div class="wrap">
-    <span>Copyright © {date.today().year} {esc(site['name'])}.</span>
+    <span>Copyright © {date.today().year} {esc(site['name'])}. <em>(Inspired by the very nice website of <a href="https://elsa-dupraz.fr/" target="_blank" rel="noopener">Elsa Dupraz</a>.)</em></span>
     <span class="footer-links">{social_links(site, plain=True)}</span>
   </div>
 </footer>
