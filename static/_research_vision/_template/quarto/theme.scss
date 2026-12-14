@@ -1,0 +1,341 @@
+/*-- scss:defaults --*/
+
+// Chalmers Beamer theme (chalmers_updated_beamer/_template/theme.sty), on a 1920x1080 canvas.
+// Beamer page = 160x90 mm, so 1 mm = 12 px and 1 pt = 4.233 px (9 pt class).
+
+// Colours (theme.sty)
+$chalmers-purple: #472CBE;
+$black-gray: #262626;      // black!85
+$dark-gray: #B3B3B3;       // gray!60 (bullets)
+$light-gray: #D9D9D9;      // gray!30 (blocks)
+$cite-gray: #444444;
+$mpl-steelblue: #4682B4;
+$mpl-skyblue: #87CEEB;
+$mpl-firebrick: #B22222;
+$mpl-indianred: #CD5C5C;
+$mpl-forestgreen: #228B22;
+$rubine-red: #CE0058;      // dvipsnames RubineRed (\al)
+
+$body-bg: #ffffff;
+$body-color: $black-gray;
+$link-color: $chalmers-purple;
+$font-family-sans-serif: "Source Sans Pro", Helvetica, Arial, sans-serif;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: $black-gray;
+$presentation-heading-font-weight: 600;
+$presentation-heading-text-transform: none;
+$presentation-font-size-root: 38.1px;           // \normalsize = 9 pt
+$presentation-line-height: 1.2222;              // 11 pt baselineskip
+$presentation-h2-font-size: 46.6px;             // \Large = 11 pt
+$presentation-h3-font-size: 38.1px;
+$presentation-block-margin: 12px;               // ~ 3 pt \topsep
+$presentation-slide-text-align: left;
+$code-block-font-size: 29.6px;                  // \footnotesize
+
+/*-- scss:rules --*/
+
+// ---- Slide box ----
+
+.reveal .slides > section,
+.reveal .slides > section > section {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 40.5px 60px 0 60px !important;  // 5 mm text margins; frame-title baseline at y = 83 px
+}
+.reveal .slides > section.stack { padding: 0 !important; }  // vertical-stack wrapper (after # Section)
+
+.reveal .slides section {
+  text-align: left;
+  font-weight: 400;
+}
+
+// ---- Frame title (\Large semibold uppercase) ----
+
+.reveal .slides section h2 {
+  font-size: 46.6px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin: 0 0 29.6px 0;                    // first body baseline at y = 161 px
+  color: $black-gray;
+}
+
+.reveal .slides section h3, .reveal .slides section h4 {
+  font-size: 1em; line-height: 1.2; font-weight: 600; text-transform: none; margin: 12px 0;
+}
+
+// ---- Text ----
+
+.reveal .slides section p { margin: 12px 0; line-height: 1.2222; }
+.reveal strong, .reveal b { font-weight: 600; }          // \textbf = semibold
+.reveal .bold, .reveal .bseries { font-weight: 700; }    // \bseries = true bold
+.reveal em { font-style: italic; }
+.reveal a { color: $chalmers-purple; }
+.reveal .small { font-size: 33.9px; }                    // \small = 8 pt
+.reveal .footnotesize { font-size: 29.6px; }             // \footnotesize = 7 pt
+.reveal .scriptsize { font-size: 25.4px; }               // \scriptsize = 6 pt
+
+// ---- Lists (grey bullets, no first-level indent; Beamer item spacing) ----
+// .reveal.reveal: beats Quarto's own list rules, which come later with the same specificity
+
+.reveal.reveal .slides section {
+  ul, ol {
+    display: block;
+    margin: 12px 0;
+    padding-left: 32px;
+  }
+  li { margin: 0; }
+  ul > li + li, ol > li + li { margin-top: 4px; }        // \itemsep 1 pt
+  li ul, li ol {
+    margin: 8px 0 0 0;                                   // sub-list \topsep
+    padding-left: 80px - 32px + 33px;                    // \leftmarginii
+  }
+  li li + li { margin-top: 0; }
+  ul > li { list-style: none; position: relative; }
+  ul > li::before {
+    content: "\2022";
+    color: $dark-gray;
+    position: absolute;
+    left: -32px;
+  }
+  li ul > li::before { left: -33px; }
+  ol > li::marker { color: $dark-gray; }
+  li > p { margin: 0; }
+}
+
+// ---- Columns ----
+
+.reveal .slides section .columns { display: flex; gap: 40px; margin: 12px 0; }
+.reveal .slides section .columns > .column { flex: 1 1 0; min-width: 0; }
+.reveal .slides section .columns > .column[style*="width"] { flex: 0 1 auto; }
+
+// ---- Alerts: [text]{.al}, .alg (green), .alr (red), .alb (blue) ----
+
+.reveal .al  { color: $rubine-red; }
+.reveal .alg { color: $mpl-forestgreen; }
+.reveal .alr { color: $mpl-firebrick; }
+.reveal .alb { color: $mpl-steelblue; }
+.reveal .purple { color: $chalmers-purple; }
+
+// Overlay versions, like \alr<2>{...}: [text]{.fragment .to-alr}
+@each $name, $col in (al: $rubine-red, alg: $mpl-forestgreen, alr: $mpl-firebrick, alb: $mpl-steelblue) {
+  .reveal .slides section .fragment.to-#{$name} { opacity: 1; visibility: inherit; transition: color .2s; }
+  .reveal .slides section .fragment.to-#{$name}.current-fragment,
+  .reveal .slides section .fragment.to-#{$name}.visible { color: $col; }
+}
+
+// ---- Callout boxes: ::: bluebox / ::: redbox (optional ### title as first child) ----
+
+@mixin callout($bar, $bg) {
+  background: $bg;
+  border-left: 9px solid $bar;             // .75 mm bar
+  padding: 21.5px 30px 27px 33px;          // 1.5 mm / 2.5 mm (+ TeX strut depths)
+  margin: 12px 0 30px 0;                   // measured on the Beamer render
+  color: $black-gray;
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+  > h3:first-child, > h4:first-child { margin-bottom: 12px; color: $black-gray; }
+}
+.reveal .bluebox { @include callout($mpl-steelblue, mix($mpl-skyblue, white, 20%)); }
+.reveal .redbox  { @include callout($mpl-firebrick, mix($mpl-indianred, white, 20%)); }
+.reveal .purplebox { @include callout($chalmers-purple, mix($chalmers-purple, white, 8%)); }
+
+// Beamer block (\begin{block}): grey rounded box
+.reveal .block {
+  background: $light-gray;
+  border-radius: 8px;
+  padding: 12px 24px;
+  margin: 24px 0;
+  > h3:first-child, > h4:first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}
+
+// Grey rounded box with a soft shadow (clearbase): ::: clearbox / ::: takehome
+.reveal .clearbox, .reveal .takehome {
+  background: mix(black, white, 4%);
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+  padding: 36px 48px;
+  margin: 24px auto;
+  > h3:first-child { text-align: center; font-size: 46.6px; margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}
+.reveal .clearbox { width: fit-content; max-width: 100%; }
+.reveal .takehome { text-align: center; font-size: 50.8px; padding: 84px 48px; }  // \Large, 7 mm padding
+
+// ---- Pop-up over a faded slide: ::: {.popup .fragment} (### title, add .redcallout / .bluecallout) ----
+
+.reveal .slides section .popup {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .85);
+  > .popup-box { width: 80%; box-sizing: border-box; }  // .8\paperwidth
+}
+.reveal .popup > .popup-box {
+  @include callout($chalmers-purple, mix($chalmers-purple, white, 8%));
+  > h3:first-child { font-size: 50.8px; color: $chalmers-purple; font-weight: 600; margin-bottom: 24px; }
+}
+.reveal .popup.redcallout > .popup-box {
+  border-left-color: $mpl-firebrick; background: mix($mpl-indianred, white, 20%);
+  > h3:first-child { color: $mpl-firebrick; }
+}
+.reveal .popup.bluecallout > .popup-box {
+  border-left-color: $mpl-steelblue; background: mix($mpl-skyblue, white, 20%);
+  > h3:first-child { color: $mpl-steelblue; }
+}
+.reveal .popup.clearcallout > .popup-box {
+  border: 0; border-radius: 24px; background: mix(black, white, 4%);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+  > h3:first-child { color: $black-gray; text-align: center; }
+}
+
+// ---- Slide citations: [@key1; @key2]{.slidecite} ----
+
+.reveal .slidecite-refs {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 93.9px;                          // last baseline 101.6 px above the bottom
+  font-size: 21.2px;                       // \tiny = 5 pt
+  line-height: 28.7px;                     // + \footnotesep
+  color: $cite-gray;
+}
+.reveal.reveal .slidecite-refs > p { margin: 0; line-height: 28.7px; }
+
+// ---- Footer: frame number, short title, purple wordmark ----
+
+.reveal .chalmers-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84px;                            // 7 mm
+  font-size: 25.4px;                       // \scriptsize
+  line-height: 1;
+  color: $chalmers-purple;
+  pointer-events: none;
+  > span { position: absolute; bottom: 38.2px; } // baseline 3.56 mm from the bottom
+  .num { left: 60px; }
+  .short { left: 292.8px; }                       // 24.4 mm
+  img { position: absolute; right: 60px; bottom: 24px; width: 204px; margin: 0; }  // 17 mm wide
+}
+
+// ---- Title slide: title, (subtitle), author, date, then the wordmark, stacked on the left ----
+
+.reveal .slides section#title-slide {
+  padding: 0 !important;
+  color: white;
+  .title-stack {
+    position: absolute;
+    left: 120px;                           // 10 mm
+    right: 120px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;                      // Quarto centres #title-slide text
+  }
+  h1.title {
+    margin: 0;
+    font-size: 105.3px;                    // 24.88 pt
+    line-height: 1.15;
+    font-weight: 700;
+    color: white;
+    text-transform: none;
+    text-align: left;
+    letter-spacing: 0;
+    .light { font-weight: 400; }           // title: "Bold part: [regular part]{.light}"
+  }
+  .subtitle {
+    margin: 24px 0 0 0;
+    font-size: 59.3px;                     // \Large = 14 pt
+    line-height: 1.2;
+    font-weight: 400;
+    color: mix(white, $chalmers-purple, 85%);
+  }
+  .byline {
+    margin-top: 72px;                      // 6 mm
+    p { margin: 0; line-height: 1.3; }
+  }
+  .author {
+    font-size: 46.6px;                     // \large-ish, frame-title size
+    font-weight: 600;
+  }
+  .date {
+    font-size: 42.3px;                     // \large = 10 pt
+    color: mix(white, $chalmers-purple, 85%);
+  }
+  .wordmark {
+    margin: 108px 0 0 0;                   // 9 mm
+    width: 480px;                          // 40 mm
+  }
+}
+
+// ---- Section slide (# Heading): centred small caps ----
+
+.reveal .slides section.chalmers-section {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  h1 {
+    font-size: 50.8px;                     // \LARGE = 12 pt
+    font-variant: small-caps;
+    text-transform: lowercase;
+    font-weight: 400;
+    color: $black-gray;
+    margin: 0;
+  }
+}
+
+// ---- Last slide ----
+
+.reveal .slides section.chalmers-last {
+  padding: 0 !important;
+  color: white;
+  > h2 { display: none; }
+  .message {
+    position: absolute;
+    left: 60px;
+    top: calc(50% + 26.4px);               // baseline .5\paperheight + 2.2 mm
+    transform: translateY(-80%);
+    margin: 0;
+    font-size: 87.8px;                     // 20.74 pt
+    line-height: 1;
+    font-weight: 700;
+  }
+  .emblem {
+    position: absolute;
+    left: 1532.4px;                        // centre \paperwidth - 32.3 mm
+    top: calc(50% - 13.2px);               // centre .5\paperheight + 1.1 mm
+    width: 386.4px;                        // 32.2 mm
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+  .last-footer {
+    position: absolute;
+    left: 60px;
+    bottom: 34.8px;                        // baseline 3.3 mm from the bottom
+    margin: 0;
+    font-size: 25.4px;
+    line-height: 1;
+    font-weight: 600;
+    span + span { margin-left: 72px; }     // 6 mm
+  }
+}
+
+// ---- Figures, tables, maths ----
+
+.reveal img { max-width: 100%; }
+.reveal figure, .reveal .quarto-figure { margin: 12px 0; }
+.reveal .figure-caption, .reveal figcaption { font-size: 38.1px; color: $black-gray; }
+.reveal table { font-size: 1em; }
+.reveal mjx-container[display="true"] { margin: 12px 0 !important; }
+
+// Hide Quarto's own chrome (we draw our own footer)
+.reveal .slide-number, .reveal .footer.footer-default { display: none !important; }

@@ -1,0 +1,32 @@
+# Chalmers reveal.js theme, loaded by the deck's _quarto.yml (metadata-files: [_template/quarto/chalmers.yml]):
+# the Quarto equivalent of \usepackage{_template/theme}. Paths are relative to the deck folder.
+format:
+  revealjs:
+    theme: [default, _template/quarto/theme.scss]
+    template-partials: [_template/quarto/title-slide.html]
+    include-in-header: _template/quarto/header.html
+    # MathJax 3 is loaded by header.html; this stub keeps Quarto's MathJax-2 reveal plugin from loading anything
+    html-math-method:
+      method: mathjax
+      url: "data:text/javascript,//"
+    width: 1920
+    height: 1080
+    margin: 0
+    center: false
+    controls: false
+    progress: false
+    slide-number: false
+    hash: true
+    transition: none
+    background-transition: none
+    navigation-mode: linear
+    jump-to-slide: true
+    pdf-separate-fragments: true
+    chalkboard:
+      buttons: false
+    preview-links: false
+    menu: false
+    link-external-newwindow: true
+date-format: "MMMM D, YYYY"
+filters:
+  - _template/quarto/chalmers.lua

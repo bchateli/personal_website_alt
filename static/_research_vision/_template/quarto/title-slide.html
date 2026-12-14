@@ -1,0 +1,17 @@
+<section id="title-slide" data-background-color="#472CBE" data-visibility="uncounted">
+  <div class="title-stack">
+    <h1 class="title">$title$</h1>
+$if(subtitle)$
+    <p class="subtitle">$subtitle$</p>
+$endif$
+    <div class="byline">
+$for(by-author)$
+      <p class="author">$it.name.literal$</p>
+$endfor$
+$if(date)$
+      <p class="date">$date$</p>
+$endif$
+    </div>
+    <img class="wordmark" src="_template/assets/figures/chalmers_wordmark_white.svg" alt="Chalmers University of Technology">
+  </div>
+</section>

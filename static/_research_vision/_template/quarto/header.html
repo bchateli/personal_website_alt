@@ -1,0 +1,36 @@
+<!-- Source Sans Pro, bundled so the deck renders identically offline -->
+<style>
+  @font-face { font-family: "Source Sans Pro"; font-weight: 400; font-style: normal; src: url("_template/assets/fonts/SourceSansPro-Regular.otf") format("opentype"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 400; font-style: italic; src: url("_template/assets/fonts/SourceSansPro-RegularIt.otf") format("opentype"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 600; font-style: normal; src: url("_template/assets/fonts/SourceSansPro-Semibold.otf") format("opentype"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 600; font-style: italic; src: url("_template/assets/fonts/SourceSansPro-SemiboldIt.otf") format("opentype"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 700; font-style: normal; src: url("_template/assets/fonts/SourceSansPro-Bold.otf") format("opentype"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 700; font-style: italic; src: url("_template/assets/fonts/SourceSansPro-BoldIt.otf") format("opentype"); }
+</style>
+
+<!-- LaTeX macros from macros.tex (regenerate with: python3 _template/tex2mathjax.py) -->
+<script src="_template/assets/macros.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      macros: window.chalmersMacros,
+      tags: "ams",                       // number equation/align like LaTeX; \tag{} works
+      packages: { "[+]": ["boldsymbol", "ams", "newcommand"] },
+    },
+    svg: { fontCache: "global" },
+    startup: {
+      ready: function () {
+        MathJax.startup.defaultReady();
+        MathJax.startup.promise.then(function () { if (window.Reveal && Reveal.isReady()) Reveal.layout(); });
+      },
+    },
+  };
+</script>
+<!-- MathJax 3.2.2 (cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js), bundled so maths renders offline -->
+<script id="MathJax-script" src="_template/assets/mathjax/tex-svg-full.js"></script>
+<script>
+  // Quarto's reveal plugin speaks the MathJax 2 API: give it no-ops (MathJax 3 typesets by itself)
+  MathJax.Hub = { Config: function () {}, Queue: function () {} };
+</script>
+
+<script src="_template/assets/chalmers.js"></script>

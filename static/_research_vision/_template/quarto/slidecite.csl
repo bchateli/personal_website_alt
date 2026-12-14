@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slide citation style, as \slidecite in theme.sty:
+     G. Peyré, “Manifold models for signals and images”, in Computer Vision and Image Understanding, 2009 -->
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB">
+  <info>
+    <title>Chalmers slide citation</title>
+    <id>chalmers-slidecite</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+  </info>
+  <locale>
+    <terms>
+      <term name="et-al">et al.</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " delimiter=", " et-al-min="4" et-al-use-first="1"/>
+      <et-al term="et-al" font-style="italic"/>
+    </names>
+  </macro>
+  <citation>
+    <layout>
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography>
+    <layout>
+      <group delimiter=", ">
+        <text macro="author"/>
+        <text variable="title" font-style="italic" prefix="“" suffix="”"/>
+        <choose>
+          <if variable="container-title">
+            <text variable="container-title" font-style="italic" prefix="in "/>
+          </if>
+          <else>
+            <text variable="publisher" font-style="italic"/>
+          </else>
+        </choose>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+    </layout>
+  </bibliography>
+</style>

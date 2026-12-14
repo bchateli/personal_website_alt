@@ -1,0 +1,5 @@
+# Loads the Chalmers reveal.js theme (the Quarto equivalent of \usepackage{_template/theme})
+project:
+  render: [slides.qmd]
+metadata-files:
+  - _template/quarto/chalmers.yml

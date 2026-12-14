@@ -1,0 +1,318 @@
+---
+title: "When physics meets learning: [model-based machine learning for wireless localization and sensing]{.light}"
+short-title: "When physics meets learning: MB-ML for wireless localization and sensing"
+date: "December 18, 2026"
+author: "Baptiste Chatelier"
+contact: "Postdoc at Chalmers, email: bapcha@chalmers.se"
+bibliography: refs.bib
+last-slide: "Thanks, questions?"
+format:
+  revealjs:
+    progress: true
+    include-in-header:
+      text: |
+        <style>
+        .reveal .progress { height: 6px; }
+        .reveal.has-dark-background .progress { background: rgba(255,255,255,0.25); }
+        .reveal.has-dark-background .progress span { background: #fff; }
+        </style>
+---
+# [**General context**]{style="color: white; font-size: 2.5em;"} {.no-footer background-color="#472CBE"}
+
+## Model-based machine learning: motivations
+
+<style>
+.reveal .slides section .popup.clearcallout > .popup-box { width: fit-content; }
+</style>
+
+
+Typical data processing setting:
+
+::: {.fragment fragment-index=1}
+- We observe a *large number* of correlated variables, explained by a *small number* of independent factors.
+:::
+
+::: {.fragment fragment-index=5}
+There are two complementary approaches to handle this situation:
+:::
+
+:::: columns
+::: {.column .fragment fragment-index=6}
+- **Signal processing**
+  - Model-based
+  - [Large bias]{.alr}
+  - [Low complexity]{.alg}
+:::
+::: {.column .fragment fragment-index=7}
+- **AI/ML**
+  - Data-based
+  - [Low bias]{.alg}
+  - [High complexity]{.alr}
+:::
+::::
+
+::: {.bluebox .fragment fragment-index=8}
+### Hybrid approach $\rightarrow$ [*model-based machine learning*]{.alg}
+Use models to [***structure***]{.alb}, [***initialize***]{.alb} or [***optimize***]{.alb} learning methods
+:::
+
+::: incremental
+- Make models more flexible: reduce bias of signal processing methods
+- Guide machine learning methods: reduce their complexity
+:::
+
+::: slidecite-refs
+[G. Peyré, “*Manifold models for signals and images*”, in *Computer Vision and Image Understanding*, 2009]{.fragment fragment-index=1}\
+[M. Elad, “*Sparse and Redundant Representations: From Theory to Applications in Signal and Image Processing*”, *Springer*, 2010]{.fragment fragment-index=1}\
+[N. Shlezinger, Y. C. Eldar, “*Model-Based Deep Learning*”, in *Foundations and Trends in Signal Processing*, 2023]{.fragment fragment-index=8}
+:::
+
+::: {.popup .clearcallout .fragment .fade-in-then-out fragment-index=2}
+![](figs/manifold_intro_1.svg){width=900 fig-align="center"}
+:::
+
+::: {.popup .clearcallout .fragment .fade-in-then-out fragment-index=3}
+![](figs/manifold_intro_2.svg){width=900 fig-align="center"}
+:::
+
+::: {.popup .clearcallout .fragment .fade-in-then-out fragment-index=4}
+![](figs/manifold_intro_3.svg){width=900 fig-align="center"}
+:::
+
+::: {.popup .bluecallout .fragment}
+### Main research question
+**Can MB-ML be used to get [*interpretable*]{.alg} and [*low-complexity*]{.alg} solutions in wireless sensing?** 
+:::
+
+---
+
+## Three ways to combine learning and prior models {.landscape}
+
+<style>
+.reveal .landscape .columns { gap: 36px; margin-top: 24px; }
+.reveal .landscape .column > div { height: 100%; box-sizing: border-box; margin: 0; }  /* equal box heights */
+.reveal .landscape .greenbox {          /* no greenbox in the theme: same recipe as redbox/bluebox */
+  background: #DEEEDE; border-left: 9px solid #228B22;
+  padding: 21.5px 30px 27px 33px; color: #262626;
+}
+.reveal .landscape .greenbox > h3:first-child { margin-top: 0; margin-bottom: 12px; }
+.reveal .landscape .def { display: block; font-style: italic; font-size: 33.9px; color: #444444; margin: 0 0 14px 0; }
+.reveal .landscape .column ul { font-size: 33.9px; }
+.reveal .landscape .mywork { margin-top: 48px; }
+.reveal .landscape .mywork > p:first-child { font-weight: 600; margin-bottom: 18px; }
+.reveal .landscape .mywork > ul { column-count: 2; column-gap: 60px; font-size: 33.9px; }
+.reveal .landscape .mywork > ul > li { break-inside: avoid; }
+.reveal .landscape .mywork li > p { margin: 0; }  /* the nested fragment makes the list loose */
+.reveal .landscape .tag {
+  display: inline-block; min-width: 1.35em; text-align: center; border-radius: 6px;
+  color: white; font-weight: 700; font-size: 25.4px; padding: 1px 6px;
+}
+.reveal .landscape .tag.s { background: #228B22; }  /* same colours as the boxes */
+.reveal .landscape .tag.i { background: #B22222; }
+.reveal .landscape .tag.o { background: #4682B4; }
+</style>
+
+:::: columns
+::: {.column .fragment fragment-index=1}
+::: greenbox
+### **Structure**
+[Model defines the architecture]{.def}
+
+- Deep unfolding: *LISTA, OMP*
+- Differentiable filters, estimators: *KalmanNet, diffMUSIC*
+:::
+:::
+::: {.column .fragment fragment-index=2}
+::: redbox
+### **Initialize**
+[Model sets the starting point]{.def}
+
+- Model parameters initialization from physics: *channel model, sensing model*
+:::
+:::
+::: {.column .fragment fragment-index=3}
+::: bluebox
+### **Optimize**
+[Model shapes the training]{.def}
+
+- Learned optimizers: *learned hyperparameters*
+- Physics in the loss: *PINNs*
+:::
+:::
+::::
+
+::: {.mywork .fragment fragment-index=4}
+Work done so far:
+
+::: incremental
+- Location-to-channel mapping [S]{.tag .s} (ICASSP 24, JSTSP 25)
+- Radio localization [S]{.tag .s} [O]{.tag .o} (TWC 26)
+- CSI compression [S]{.tag .s} [I]{.tag .i} (ASILOMAR 23, 24)
+- Hardware impairments [S]{.tag .s} [I]{.tag .i} (ICC 23, 25 + sub. to TWC)
+:::
+:::
+
+
+::: slidecite-refs
+[K. Gregor, Y. LeCun, "*Learning Fast Approximations of Sparse Coding*", in *ICML*, 2010]{.fragment fragment-index=1}\
+[G. Revach *et al.*, "*KalmanNet: Neural Network Aided Kalman Filtering for Partially Known Dynamics*", in *IEEE TSP*, 2022]{.fragment fragment-index=1}\
+[T. Yassine, L. Le Magoarou, "*mpNet: Variable Depth Unfolded Neural Network for Massive MIMO Channel Estimation*", in *IEEE TWC*, 2022]{.fragment fragment-index=1}\
+[M. Raissi, P. Perdikaris, G. E. Karniadakis, "*Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations*", in *J. Comput. Phys.*, 2019]{.fragment fragment-index=3}\
+:::
+
+
+# [**diffMUSIC**]{style="color: white; font-size: 2.5em;"} {.no-footer background-color="#472CBE"}
+## Model mismatch: hardware impairments {.mismatch}
+
+<style>
+.reveal .mismatch .columns { align-items: center; margin-top: 36px; }
+.reveal .mismatch .r-stack img { height: 560px; margin: 0; }
+</style>
+
+:::: columns
+::: {.column width="40%"}
+::: r-stack
+![](figs/measurements_model_4.svg){.fragment .fade-out fragment-index=2}
+
+![](figs/measurements_model_5.svg){.fragment fragment-index=2}
+:::
+:::
+::: {.column width="60%"}
+- **Goal:** estimate the directions of arrival $\bphi$ of the incoming signals
+
+::: {.fragment fragment-index=1}
+- **MUSIC:** classical subspace method, no training data
+  - relies on the array response $\bPsi_{\bzeta}(\bphi)$
+  - $\bzeta$: [nominal]{.alb} antenna positions $p_i$ and gains $g_i$
+:::
+
+::: {.redbox .fragment fragment-index=2}
+### In real arrays: hardware impairments
+[True]{.alr} parameters are unknown
+
+$\rightarrow$ $\bPsi_{\bzeta^{\star}}(\bphi)$ unknown $\Rightarrow$ [MUSIC performance degradation]{.alr}
+:::
+:::
+::::
+
+::: {.popup .bluecallout .fragment fragment-index=3}
+### Problem
+How to **learn** the true array parameters $\bzeta^{\star}$ from data, while performing DoA estimation through MUSIC?
+:::
+
+---
+
+## diffMUSIC: learn the array, keep MUSIC {.diffmusic}
+
+<style>
+.reveal .diffmusic .r-stack { margin: 6px 0 6px 0; }
+.reveal .diffmusic .r-stack > p, .reveal .diffmusic .r-stack > div > p { width: 100%; margin: 0; text-align: center; }  /* centre the figures */
+.reveal .diffmusic .r-stack img { width: 1360px; max-height: none; margin: 0; }  /* no max-height: reveal's 95% cap shrank some figures */
+
+.reveal .diffmusic .bluebox { margin: 0; padding-top: 16px; padding-bottom: 18px; }
+.reveal .diffmusic .bluebox ul { margin: 0; font-size: 33.9px; }
+.reveal .diffmusic .tag {
+  display: inline-block; min-width: 1.35em; text-align: center; border-radius: 6px;
+  color: white; font-weight: 700; font-size: 25.4px; padding: 1px 6px; vertical-align: 2px;
+}
+.reveal .diffmusic .tag.s { background: #228B22; }  /* same colours as the landscape slide */
+.reveal .diffmusic .tag.i { background: #B22222; }
+
+</style>
+
+- **Idea:** learn $\bzeta$ by gradient descent *through* MUSIC
+
+::: {.fragment fragment-index=1}
+- **Problem:** peak-finding is not differentiable [$\rightarrow$ softmax around each peak: [off-grid, differentiable estimates]{.alg}]{.fragment fragment-index=2}
+:::
+
+::: r-stack
+![](figs/diffMUSIC_synoptic_loss_0.svg){.fragment .fade-out fragment-index=2}
+
+![](figs/diffMUSIC_synoptic_loss_02.svg){.fragment fragment-index=2}
+:::
+
+::: {.bluebox .fragment fragment-index=3}
+- [S]{.tag .s} **Structure:** the MUSIC pipeline itself, made differentiable
+
+::: {.fragment fragment-index=4}
+- [I]{.tag .i} **Initialize:** the nominal array $\bzeta$ as starting point
+:::
+
+::: {.fragment fragment-index=5}
+- **Learning:** only $\bzeta$ $\rightarrow$ [$3 N_a = 48$ parameters]{.alg}, task-specific loss with theoretical performance guarantees
+:::
+:::
+
+
+[@Chatelier2025]{.slidecite}
+
+---
+
+## diffMUSIC: results
+
+![](figs/RMSPE_vs_SNR_prez.svg){height=750 fig-align="center"}
+
+- The MB-ML network reaches the **perfect MB performance** (known system parameters)
+
+[@Chatelier2025]{.slidecite}
+
+---
+## diffMUSIC: training dynamics {.dmarray}
+
+<style>
+/* instant-replace (from the PhD defence deck): a fragment shown only while it is the current one */
+.reveal .fragment.instant-replace { opacity: 0; visibility: hidden; display: none; transition: none; animation: none !important; }
+.reveal .fragment.instant-replace.visible:not(.current-fragment) { opacity: 0; visibility: hidden; display: none; }
+.reveal .fragment.instant-replace.current-fragment { opacity: 1; visibility: visible; display: block; }
+
+.reveal .dmarray .centered { text-align: center; }
+.reveal .dmarray .centered img { height: 575px; max-height: none; margin: 120px auto 0 auto; }  /* instant-replace makes images blocks: centre with auto margins */
+.reveal .dmarray .centered video { height: 800px; max-height: none; }
+</style>
+
+::: centered
+![](figs/array_initial_final_1.svg){.fragment .instant-replace}
+
+![](figs/array_initial_final_2.svg){.fragment .instant-replace}
+
+![](figs/array_initial_final_3.svg){.fragment .instant-replace}
+
+![](figs/array_initial_final_4.svg){.fragment .instant-replace}
+
+![](figs/array_initial_final_5.svg){.fragment .instant-replace}
+
+![](figs/array_initial_final_6.svg){.fragment .instant-replace}
+:::
+
+::: {.fragment .instant-replace}
+::: centered
+<video data-autoplay loop muted controls src="figs/array_evolution.mp4"></video>
+:::
+
+- Learned $\bzeta$ converges to true system parameters
+:::
+
+[@Chatelier2025]{.slidecite}
+
+
+# [**Conclusion**]{style="color: white; font-size: 2.5em;"} {.no-footer background-color="#472CBE"}
+## Take home message
+
+- Model-based machine learning is [**very powerful**]{.alg} when there is a:
+  - **model deficiency**: the model is [*imperfect*]{.alr} and needs to be corrected from data
+  - **data deficiency**: the data is [*scarce*]{.alr} and needs to be complemented by prior knowledge
+
+::: {.bluebox .fragment style="margin-top: 60px;"}
+### MB-ML in wireless localization/sensing/communication
+
+Perfect application domain:
+
+- the physics is [*well-known*]{.alg}: many models to build on
+- these models are [*approximate*]{.alr}: hardware impairments, unknown environments...
+- labelled data is [*expensive*]{.alr}: measurement campaigns are slow and costly
+:::
+
+::: {.fragment style="margin-top: 60px;"}
+- **Still a lot to be done!**
+:::
