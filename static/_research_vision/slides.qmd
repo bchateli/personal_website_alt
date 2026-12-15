@@ -251,7 +251,7 @@ How to **learn** the true array parameters $\bzeta^{\star}$ from data, while per
 
 ## diffMUSIC: results
 
-![](figs/RMSPE_vs_SNR_prez.svg){height=750 fig-align="center"}
+![](figs/RMSPE_vs_SNR_prez.svg){height=740 fig-align="center"}
 
 - The MB-ML network reaches the **perfect MB performance** (known system parameters)
 
@@ -268,7 +268,7 @@ How to **learn** the true array parameters $\bzeta^{\star}$ from data, while per
 
 .reveal .dmarray .centered { text-align: center; }
 .reveal .dmarray .centered img { height: 575px; max-height: none; margin: 120px auto 0 auto; }  /* instant-replace makes images blocks: centre with auto margins */
-.reveal .dmarray .centered video { height: 800px; max-height: none; }
+.reveal .dmarray .centered video { height: 750px; max-height: none; }
 </style>
 
 ::: centered
