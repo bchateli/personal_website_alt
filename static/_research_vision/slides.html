@@ -193,6 +193,10 @@
 <h2>Model-based machine learning: motivations</h2>
 <style>
 .reveal .slides section .popup.clearcallout > .popup-box { width: fit-content; }
+/* manifold pop-up: one veil for clicks 2-4, figures swap instantly inside it */
+.reveal .manifold .r-stack > p, .reveal .manifold .r-stack > div > p { width: 100%; margin: 0; text-align: center; }
+.reveal .manifold .r-stack img { max-height: none; margin: 0; }
+.reveal .manifold .r-stack .fragment { transition: none; }
 </style>
 <p>Typical data processing setting:</p>
 <div class="fragment" data-fragment-index="1">
@@ -237,30 +241,16 @@
 <span class="fragment" data-fragment-index="1">M. Elad, “<em>Sparse and Redundant Representations: From Theory to Applications in Signal and Image Processing</em>”, <em>Springer</em>, 2010</span><br>
 <span class="fragment" data-fragment-index="8">N. Shlezinger, Y. C. Eldar, “<em>Model-Based Deep Learning</em>”, in <em>Foundations and Trends in Signal Processing</em>, 2023</span></p>
 </div>
-<div class="popup clearcallout fragment fade-in-then-out" data-fragment-index="2">
+<div class="fragment fade-out" data-fragment-index="5">
+<div class="popup clearcallout manifold fragment" data-fragment-index="2">
 <div class="popup-box">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="figs/manifold_intro_1.svg" class="quarto-figure quarto-figure-center" width="900"></p>
-</figure>
+<div class="r-stack">
+<p><img data-src="figs/manifold_intro_1.svg" class="fragment fade-out" data-fragment-index="3" width="900"></p>
+<div class="fragment fade-out" data-fragment-index="4">
+<p><img data-src="figs/manifold_intro_2.svg" class="fragment" data-fragment-index="3" width="900"></p>
 </div>
+<p><img data-src="figs/manifold_intro_3.svg" class="fragment" data-fragment-index="4" width="900"></p>
 </div>
-</div>
-<div class="popup clearcallout fragment fade-in-then-out" data-fragment-index="3">
-<div class="popup-box">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="figs/manifold_intro_2.svg" class="quarto-figure quarto-figure-center" width="900"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="popup clearcallout fragment fade-in-then-out" data-fragment-index="4">
-<div class="popup-box">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="figs/manifold_intro_3.svg" class="quarto-figure quarto-figure-center" width="900"></p>
-</figure>
 </div>
 </div>
 </div>
@@ -379,7 +369,7 @@
 <!-- title -->
 <h3 id="in-real-arrays-hardware-impairments">In real arrays: hardware impairments</h3>
 <p><span class="alr">True</span> parameters are unknown</p>
-<p><span class="math inline">\(\rightarrow\)</span> <span class="math inline">\(\bPsi_{\bzeta^{\star}}(\bphi)\)</span> unknown <span class="math inline">\(\Rightarrow\)</span> <span class="alr">MUSIC performance degradation</span></p>
+<p><span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(\bPsi_{\bzeta^{\star}}(\bphi)\)</span> unknown <span class="math inline">\(\Rightarrow\)</span> <span class="alr">MUSIC performance degradation</span></p>
 </div>
 </div></div>
 <div class="popup bluecallout fragment" data-fragment-index="3">
@@ -438,16 +428,24 @@
 <p>B. Chatelier <em>et al.</em>, “<em>Physically Parameterized Differentiable MUSIC for DoA Estimation with Uncalibrated Arrays</em>”, in <em>IEEE ICC</em>, 2025</p>
 </div>
 </section>
-<section id="diffmusic-results" class="slide level2">
+<section id="diffmusic-results" class="slide level2 results">
 <h2>diffMUSIC: results</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="figs/RMSPE_vs_SNR_prez.svg" class="quarto-figure quarto-figure-center" height="740"></p>
-</figure>
+<style>
+.reveal .results .r-stack { margin-top: 30px; }
+.reveal .results .r-stack > p { width: 100%; margin: 0; text-align: center; }
+.reveal .results .r-stack img { height: 675px; max-height: none; margin: 0; }
+.reveal .results .r-stack .fragment { transition: none; }  /* instant swap, as with instant-replace */
+</style>
+<div class="r-stack">
+<p><img data-src="figs/RMSPE_vs_SNR_prez_0.svg" class="fragment fade-out" data-fragment-index="1"></p>
+<p><img data-src="figs/RMSPE_vs_SNR_prez_1.svg" class="fragment fade-in-then-out" data-fragment-index="1"></p>
+<p><img data-src="figs/RMSPE_vs_SNR_prez_2.svg" class="fragment" data-fragment-index="2"></p>
 </div>
+<div class="fragment" data-fragment-index="2">
 <ul>
 <li>The MB-ML network reaches the <strong>perfect MB performance</strong> (known system parameters)</li>
 </ul>
+</div>
 <div class="slidecite-refs">
 <p>B. Chatelier <em>et al.</em>, “<em>Physically Parameterized Differentiable MUSIC for DoA Estimation with Uncalibrated Arrays</em>”, in <em>IEEE ICC</em>, 2025</p>
 </div>
@@ -455,31 +453,27 @@
 <section id="diffmusic-training-dynamics" class="slide level2 dmarray">
 <h2>diffMUSIC: training dynamics</h2>
 <style>
-/* instant-replace (from the PhD defence deck): a fragment shown only while it is the current one */
-.reveal .fragment.instant-replace { opacity: 0; visibility: hidden; display: none; transition: none; animation: none !important; }
-.reveal .fragment.instant-replace.visible:not(.current-fragment) { opacity: 0; visibility: hidden; display: none; }
-.reveal .fragment.instant-replace.current-fragment { opacity: 1; visibility: visible; display: block; }
-
-.reveal .dmarray .centered { text-align: center; }
-.reveal .dmarray .centered img { height: 575px; max-height: none; margin: 120px auto 0 auto; }  /* instant-replace makes images blocks: centre with auto margins */
-.reveal .dmarray .centered video { height: 750px; max-height: none; }
+.reveal .dmarray .r-stack > p { width: 100%; margin: 0; text-align: center; align-self: center; }  /* figures centred on the video area */
+.reveal .dmarray .r-stack img { height: 575px; max-height: none; margin: 0; }
+.reveal .dmarray .r-stack .fragment { transition: none; }  /* instant swap, as with instant-replace */
+.reveal .dmarray .vid { width: 100%; text-align: center; }
+.reveal .dmarray .vid video { height: 750px; max-height: none; }
+.reveal .dmarray .vid ul { text-align: left; margin-top: 6px; }
 </style>
-<div class="centered">
-<p><img data-src="figs/array_initial_final_1.svg" class="fragment instant-replace"></p>
-<p><img data-src="figs/array_initial_final_2.svg" class="fragment instant-replace"></p>
-<p><img data-src="figs/array_initial_final_3.svg" class="fragment instant-replace"></p>
-<p><img data-src="figs/array_initial_final_4.svg" class="fragment instant-replace"></p>
-<p><img data-src="figs/array_initial_final_5.svg" class="fragment instant-replace"></p>
-<p><img data-src="figs/array_initial_final_6.svg" class="fragment instant-replace"></p>
-</div>
-<div class="fragment instant-replace">
-<div class="centered">
+<div class="r-stack">
+<p><img data-src="figs/array_initial_final_1.svg" class="fragment fade-out" data-fragment-index="1"></p>
+<p><img data-src="figs/array_initial_final_2.svg" class="fragment fade-in-then-out" data-fragment-index="1"></p>
+<p><img data-src="figs/array_initial_final_3.svg" class="fragment fade-in-then-out" data-fragment-index="2"></p>
+<p><img data-src="figs/array_initial_final_4.svg" class="fragment fade-in-then-out" data-fragment-index="3"></p>
+<p><img data-src="figs/array_initial_final_5.svg" class="fragment fade-in-then-out" data-fragment-index="4"></p>
+<p><img data-src="figs/array_initial_final_6.svg" class="fragment fade-in-then-out" data-fragment-index="5"></p>
+<div class="vid fragment" data-fragment-index="6">
 <video data-autoplay="" loop="" muted="" controls="" src="figs/array_evolution.mp4">
 </video>
-</div>
 <ul>
-<li>Learned <span class="math inline">\(\bzeta\)</span> converges to true system parameters</li>
+<li>Learned <span class="math inline">\(\bzeta\)</span> converges to the true system parameters</li>
 </ul>
+</div>
 </div>
 <div class="slidecite-refs">
 <p>B. Chatelier <em>et al.</em>, “<em>Physically Parameterized Differentiable MUSIC for DoA Estimation with Uncalibrated Arrays</em>”, in <em>IEEE ICC</em>, 2025</p>
@@ -516,7 +510,7 @@
 </div>
 
 </section>
-<section id="last-slide" class="slide level2 chalmers-last" data-visibility="uncounted" data-background-color="#472CBE">
+<section id="last-slide" class="slide level2 chalmers-last" data-background-color="#472CBE" data-visibility="uncounted">
 <h2></h2>
 <p class="message">Thanks, questions?</p>
 <img class="emblem" src="_template/assets/figures/chalmers_emblem_white.svg" alt="Chalmers emblem">

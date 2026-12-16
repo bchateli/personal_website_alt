@@ -23,6 +23,10 @@ format:
 
 <style>
 .reveal .slides section .popup.clearcallout > .popup-box { width: fit-content; }
+/* manifold pop-up: one veil for clicks 2-4, figures swap instantly inside it */
+.reveal .manifold .r-stack > p, .reveal .manifold .r-stack > div > p { width: 100%; margin: 0; text-align: center; }
+.reveal .manifold .r-stack img { max-height: none; margin: 0; }
+.reveal .manifold .r-stack .fragment { transition: none; }
 </style>
 
 
@@ -67,16 +71,18 @@ Use models to [***structure***]{.alb}, [***initialize***]{.alb} or [***optimize*
 [N. Shlezinger, Y. C. Eldar, “*Model-Based Deep Learning*”, in *Foundations and Trends in Signal Processing*, 2023]{.fragment fragment-index=8}
 :::
 
-::: {.popup .clearcallout .fragment .fade-in-then-out fragment-index=2}
-![](figs/manifold_intro_1.svg){width=900 fig-align="center"}
+::: {.fragment .fade-out fragment-index=5}
+::: {.popup .clearcallout .manifold .fragment fragment-index=2}
+::: r-stack
+![](figs/manifold_intro_1.svg){.fragment .fade-out fragment-index=3 width=900}
+
+::: {.fragment .fade-out fragment-index=4}
+![](figs/manifold_intro_2.svg){.fragment fragment-index=3 width=900}
 :::
 
-::: {.popup .clearcallout .fragment .fade-in-then-out fragment-index=3}
-![](figs/manifold_intro_2.svg){width=900 fig-align="center"}
+![](figs/manifold_intro_3.svg){.fragment fragment-index=4 width=900}
 :::
-
-::: {.popup .clearcallout .fragment .fade-in-then-out fragment-index=4}
-![](figs/manifold_intro_3.svg){width=900 fig-align="center"}
+:::
 :::
 
 ::: {.popup .bluecallout .fragment}
@@ -190,7 +196,7 @@ Work done so far:
 ### In real arrays: hardware impairments
 [True]{.alr} parameters are unknown
 
-$\rightarrow$ $\bPsi_{\bzeta^{\star}}(\bphi)$ unknown $\Rightarrow$ [MUSIC performance degradation]{.alr}
+$\Rightarrow$ $\bPsi_{\bzeta^{\star}}(\bphi)$ unknown $\Rightarrow$ [MUSIC performance degradation]{.alr}
 :::
 :::
 ::::
@@ -249,11 +255,26 @@ How to **learn** the true array parameters $\bzeta^{\star}$ from data, while per
 
 ---
 
-## diffMUSIC: results
+## diffMUSIC: results {.results}
 
-![](figs/RMSPE_vs_SNR_prez.svg){height=740 fig-align="center"}
+<style>
+.reveal .results .r-stack { margin-top: 30px; }
+.reveal .results .r-stack > p { width: 100%; margin: 0; text-align: center; }
+.reveal .results .r-stack img { height: 675px; max-height: none; margin: 0; }
+.reveal .results .r-stack .fragment { transition: none; }  /* instant swap, as with instant-replace */
+</style>
 
+::: r-stack
+![](figs/RMSPE_vs_SNR_prez_0.svg){.fragment .fade-out fragment-index=1}
+
+![](figs/RMSPE_vs_SNR_prez_1.svg){.fragment .fade-in-then-out fragment-index=1}
+
+![](figs/RMSPE_vs_SNR_prez_2.svg){.fragment fragment-index=2}
+:::
+
+::: {.fragment fragment-index=2}
 - The MB-ML network reaches the **perfect MB performance** (known system parameters)
+:::
 
 [@Chatelier2025]{.slidecite}
 
@@ -261,40 +282,35 @@ How to **learn** the true array parameters $\bzeta^{\star}$ from data, while per
 ## diffMUSIC: training dynamics {.dmarray}
 
 <style>
-/* instant-replace (from the PhD defence deck): a fragment shown only while it is the current one */
-.reveal .fragment.instant-replace { opacity: 0; visibility: hidden; display: none; transition: none; animation: none !important; }
-.reveal .fragment.instant-replace.visible:not(.current-fragment) { opacity: 0; visibility: hidden; display: none; }
-.reveal .fragment.instant-replace.current-fragment { opacity: 1; visibility: visible; display: block; }
-
-.reveal .dmarray .centered { text-align: center; }
-.reveal .dmarray .centered img { height: 575px; max-height: none; margin: 120px auto 0 auto; }  /* instant-replace makes images blocks: centre with auto margins */
-.reveal .dmarray .centered video { height: 750px; max-height: none; }
+.reveal .dmarray .r-stack > p { width: 100%; margin: 0; text-align: center; align-self: center; }  /* figures centred on the video area */
+.reveal .dmarray .r-stack img { height: 575px; max-height: none; margin: 0; }
+.reveal .dmarray .r-stack .fragment { transition: none; }  /* instant swap, as with instant-replace */
+.reveal .dmarray .vid { width: 100%; text-align: center; }
+.reveal .dmarray .vid video { height: 750px; max-height: none; }
+.reveal .dmarray .vid ul { text-align: left; margin-top: 6px; }
 </style>
 
-::: centered
-![](figs/array_initial_final_1.svg){.fragment .instant-replace}
+::: r-stack
+![](figs/array_initial_final_1.svg){.fragment .fade-out fragment-index=1}
 
-![](figs/array_initial_final_2.svg){.fragment .instant-replace}
+![](figs/array_initial_final_2.svg){.fragment .fade-in-then-out fragment-index=1}
 
-![](figs/array_initial_final_3.svg){.fragment .instant-replace}
+![](figs/array_initial_final_3.svg){.fragment .fade-in-then-out fragment-index=2}
 
-![](figs/array_initial_final_4.svg){.fragment .instant-replace}
+![](figs/array_initial_final_4.svg){.fragment .fade-in-then-out fragment-index=3}
 
-![](figs/array_initial_final_5.svg){.fragment .instant-replace}
+![](figs/array_initial_final_5.svg){.fragment .fade-in-then-out fragment-index=4}
 
-![](figs/array_initial_final_6.svg){.fragment .instant-replace}
-:::
+![](figs/array_initial_final_6.svg){.fragment .fade-in-then-out fragment-index=5}
 
-::: {.fragment .instant-replace}
-::: centered
+::: {.vid .fragment fragment-index=6}
 <video data-autoplay loop muted controls src="figs/array_evolution.mp4"></video>
-:::
 
-- Learned $\bzeta$ converges to true system parameters
+- Learned $\bzeta$ converges to the true system parameters
+:::
 :::
 
 [@Chatelier2025]{.slidecite}
-
 
 # [**Conclusion**]{style="color: white; font-size: 2.5em;"} {.no-footer background-color="#472CBE"}
 ## Take home message
