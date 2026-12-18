@@ -14,6 +14,70 @@
      id="defs1">
     <marker
        style="overflow:visible"
+       id="Triangle-000000"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
+<marker
+       style="overflow:visible"
+       id="Triangle-9-228b22"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:#228b22;fill-rule:evenodd;stroke:#228b22;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-36" />
+    </marker>
+<marker
+       style="overflow:visible"
+       id="Triangle-06-228b22"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:#228b22;fill-rule:evenodd;stroke:#228b22;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-32" />
+    </marker>
+<marker
+       style="overflow:visible"
+       id="Triangle-0-228b22"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:#228b22;fill-rule:evenodd;stroke:#228b22;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-3" />
+    </marker>
+<marker
+       style="overflow:visible"
        id="Triangle"
        refX="0"
        refY="0"
@@ -167,7 +231,7 @@
      style="display:none"
      transform="translate(-63.698153,-89.221384)">
     <path
-       style="display:inline;fill:none;stroke:#000000;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle)"
+       style="display:inline;fill:none;stroke:#000000;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-000000)"
        d="m 85.049876,105.99168 v -4.7805"
        id="path2" />
     <g
@@ -378,15 +442,15 @@
        id="g23"
        transform="translate(31.823511,11.463582)">
       <path
-         style="display:inline;fill:none;fill-opacity:1;stroke:#228b22;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-9)"
+         style="display:inline;fill:none;fill-opacity:1;stroke:#228b22;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-9-228b22)"
          d="M 34.999998,107.85347 47.999997,89.853477"
          id="path1" />
       <path
-         style="display:inline;fill:none;fill-opacity:1;stroke:#228b22;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-06)"
+         style="display:inline;fill:none;fill-opacity:1;stroke:#228b22;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-06-228b22)"
          d="M 48.121599,107.76565 52.999997,89.853477"
          id="path1-6" />
       <path
-         style="display:inline;fill:none;fill-opacity:1;stroke:#228b22;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-0)"
+         style="display:inline;fill:none;fill-opacity:1;stroke:#228b22;stroke-width:0.3;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-0-228b22)"
          d="M 64.999998,107.85348 57.999997,89.853477"
          id="path1-1" />
       <g
